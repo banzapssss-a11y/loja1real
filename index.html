@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Nitro Checker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;background:#0b0b0b;color:#e5e5e5;margin:0}
+    .container{max-width:500px;margin:auto;padding:20px}
+    .card{background:#1a1a1a;border-radius:16px;padding:20px;margin-top:40px;box-shadow:0 0 20px rgba(0,0,0,.6);text-align:center}
+    h1{color:#fff}
+    input{width:100%;padding:14px;border-radius:12px;border:none;background:#020617;color:#fff;font-size:16px}
+    button{margin-top:15px;width:100%;padding:14px;border-radius:12px;border:none;background:#2e2e2e;color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
+    button:hover{background:#444}
+    .result{margin-top:20px;padding:15px;border-radius:12px;display:none}
+    .error{background:#3b0a0a;color:#ffb3b3}
+    footer{text-align:center;margin-top:40px;opacity:.6}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>🔎 Nitro Checker</h1>
+      <p>Insira um link de Nitro para verificar</p>
+      <input type="text" id="nitroLink" placeholder="https://discord.gift/XXXXXX">
+      <button onclick="verificar()">Verificar</button>
+
+      <div id="resultado" class="result error">
+        ❌ Erro ao verificar o Nitro.<br>
+        Código inválido ou já utilizado.
+      </div>
+    </div>
+
+    <footer>
+      <p>© Checker</p>
+    </footer>
+  </div>
+
+  <script>
+    function verificar(){
+      const link = document.getElementById('nitroLink').value.trim();
+      const resultado = document.getElementById('resultado');
+
+      if(link.length < 5){
+        resultado.innerHTML = '❌ Link inválido.';
+      } else {
+        // SEMPRE DA ERRO
+        resultado.innerHTML = '❌ Erro ao verificar o Nitro.<br>Código inválido ou já utilizado.';
+      }
+
+      resultado.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
